@@ -6,12 +6,24 @@ VOICE_DIR = BASE_DIR / "voices"
 VOICE_MAP = {
     "voice_a": VOICE_DIR / "reference.wav",
     "voice_b": VOICE_DIR / "Neeraj_demoVoice.wav",
-    "voice_c": VOICE_DIR / "ramya_voice.wav",
-    "voice_d": VOICE_DIR / "Neeraj_demovoice.wav",
+    "voice_c": VOICE_DIR / "voice_preview_stan lee™.wav",
 }
 
 def get_voice_path(voice_name: str) -> str:
     if voice_name not in VOICE_MAP:
-        raise ValueError(f"Voice '{voice_name}' not found.")
+        raise FileNotFoundError(f"Voice '{voice_name}' not found.")
 
-    return str(VOICE_MAP[voice_name])
+    voice_path = VOICE_MAP[voice_name]
+
+    if not voice_path.exists():
+        raise FileNotFoundError(
+            f"Requested voice '{voice_name}' is not available."
+        )
+    
+    return str(voice_path)
+
+def get_available_voices() -> list[str]:
+    """
+    Returns all available voice names.
+    """
+    return list(VOICE_MAP.keys())
